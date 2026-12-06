@@ -48,9 +48,25 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;pa
   <a class="brand" href="#top"><img src="logo.png" alt="">TWRG Network</a>
   <div class="links">
     <a href="#schedule">Schedule</a><a href="#tactics">Tactics</a><a href="#briefings">Briefings</a><a href="#media">Media</a><a href="#unit">Tiers</a>
+    <span id="acct" class="keep" hidden></span>
     <a class="keep btn solid" href="#join" style="color:#07090a;padding:10px 16px">Join</a>
   </div>
 </nav>
+<style>
+#acct{display:inline-flex;align-items:center;gap:8px}
+#acct[hidden]{display:none}
+#acct .who{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-size:15px;padding:0 4px}
+#acct .who img{width:28px;height:28px;border-radius:50%}
+#acct button{font:inherit;font-size:15px;min-height:44px;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+#acct button:hover{background:var(--panel)}
+#acct .tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.del{font:inherit;font-size:13px;min-height:36px;padding:6px 12px;margin-left:8px;border-radius:6px;border:1px solid #6b2a2a;background:transparent;color:#e6a3a3;cursor:pointer}
+.del:hover,.del.armed{background:#6b2a2a;color:#fff}
+.del:disabled{opacity:.6;cursor:wait}
+.you{color:var(--ink);font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:12px 18px;border-radius:8px;z-index:50;font-size:15px}
+@media(max-width:820px){#acct .who span{display:none}}
+</style>
 
 <style>
 .hero{position:relative;min-height:min(86svh,780px);display:grid;align-items:end;background:#000 url(hero.jpg) center 35%/cover no-repeat;padding:clamp(28px,5vw,64px) max(5vw,16px)}
@@ -251,6 +267,7 @@ code{background:var(--panel);border:1px solid var(--line);border-radius:4px;padd
 .steps p{margin:6px 0 0;color:#3c4547}
 #join .btn{background:#07090a;color:var(--ink);border-color:#07090a}
 #join .btn.alt{background:transparent;color:#07090a}
+#join .cta{margin-top:24px}
 @media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
 footer{padding:36px max(5vw,16px);border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
@@ -262,11 +279,6 @@ footer a:hover{color:var(--ink)}
   <div class="wrap">
     <h2>Join the unit</h2>
     <p class="lede" style="color:#3c4547">TWRG is open to everyone 18 and over who values teamwork, discipline and clear comms.</p>
-    <div class="steps">
-      <div><h3>Read the code</h3><p>Respect for all, follow the chain of command, keep comms clean, no cheats or exploits.</p></div>
-      <div><h3>Apply in Discord</h3><p>Post the membership form in the applications channel. Staff reply within a few days.</p></div>
-      <div><h3>Qualify</h3><p>Complete basic training for your division and you join the unit as Tier 3.</p></div>
-    </div>
     <div class="cta"><a class="btn" href="#join">Join the Discord</a><a class="btn alt" href="https://www.youtube.com/@TWRGNetwork">Watch first</a></div>
   </div>
 </section>
@@ -283,6 +295,8 @@ footer a:hover{color:var(--ink)}
 // ---------- settings ----------
 const YT_CHANNEL_ID = ""; // "UC..." from YouTube Studio > Settings > Channel > Advanced settings
 const DISCORD_INVITE = ""; // "https://discord.gg/..."
+const GH_REPO = "officialtwrg/twrg-site"; // where the bot publishes the schedule
+const AUTH_URL = "https://twrg-auth.official-twrg.workers.dev"; // the Cloudflare helper's address, e.g. "https://twrg-auth.yourname.workers.dev"
 
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -296,6 +310,64 @@ const dtg = d => {
   return `${p.day}${p.hour}${p.minute}${p.timeZoneName === "CDT" ? "R" : "S"} ${String(p.month).toUpperCase()} ${p.year}`;
 };
 
+// ---------- sign in with Discord ----------
+const AUTH_ON = AUTH_URL.startsWith("https://") && location.hostname.endsWith("github.io");
+let SESSION = null;
+try { SESSION = JSON.parse(localStorage.getItem("twrg_session") || "null"); } catch {}
+if (SESSION && !(SESSION.user?.exp > Date.now())) SESSION = null;
+const me = () => SESSION?.user || null;
+const isFounder = () => !!me()?.founder;
+const toast = msg => { const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 4000); };
+const drawAcct = () => {
+  const el = $("#acct"); if (!AUTH_ON) { el.hidden = true; return; }
+  el.hidden = false; const u = me();
+  el.innerHTML = u
+    ? `<span class="who">${u.avatar ? `<img src="${esc(u.avatar)}" alt="">` : ""}<span>${esc(u.name)}${u.founder ? ` <span class="tag">Founder</span>` : !u.member ? ` <span class="tag">Guest</span>` : ""}</span></span><button type="button" id="signOut">Sign out</button>`
+    : `<button type="button" id="signIn">Sign in with Discord</button>`;
+};
+$("#acct").addEventListener("click", async ev => {
+  if (ev.target.id === "signOut") { SESSION = null; try { localStorage.removeItem("twrg_session"); } catch {} drawAcct(); drawSched(); drawOrders(); return; }
+  if (ev.target.id !== "signIn") return;
+  ev.target.disabled = true;
+  try {
+    const cfg = await (await fetch(AUTH_URL + "/config")).json();
+    const state = crypto.getRandomValues(new Uint32Array(2)).join("");
+    try { sessionStorage.setItem("twrg_state", state); } catch {}
+    location.href = `https://discord.com/oauth2/authorize?${new URLSearchParams({client_id: cfg.client_id, response_type: "code", scope: "identify", redirect_uri: cfg.redirect_uri, state, prompt: "none"})}`;
+  } catch { ev.target.disabled = false; toast("Sign-in is unavailable right now. Try again later."); }
+});
+const finishSignIn = async () => {
+  const q = new URLSearchParams(location.search); const code = q.get("code");
+  if (!code) return;
+  history.replaceState(null, "", location.pathname + location.hash);
+  let expected = null; try { expected = sessionStorage.getItem("twrg_state"); sessionStorage.removeItem("twrg_state"); } catch {}
+  if (!AUTH_ON || !expected || q.get("state") !== expected) return toast("Sign-in was interrupted. Try again.");
+  try {
+    const r = await fetch(AUTH_URL + "/login", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({code})});
+    const data = await r.json(); if (!r.ok) throw new Error(data.error);
+    SESSION = data; try { localStorage.setItem("twrg_session", JSON.stringify(data)); } catch {}
+    drawAcct(); drawSched(); drawOrders();
+    toast(data.user.member ? `Signed in as ${data.user.name}` : `Signed in as ${data.user.name}. Join the Discord to sign up for events.`);
+  } catch (e) { toast(e.message || "Sign-in failed. Try again."); }
+};
+// founder: delete events (two clicks: Delete, then Confirm)
+let DELETED = new Set(); try { DELETED = new Set(JSON.parse(sessionStorage.getItem("twrg_deleted") || "[]")); } catch {}
+const delBtn = o => isFounder() && o.message_id ? `<button type="button" class="del" data-del="${esc(o.message_id)}" aria-label="Delete ${esc(o.name)}">Delete</button>` : "";
+const youTag = o => { const u = me(); if (!u) return ""; const r = o.rsvp || {}; const k = (r.yes || []).includes(u.id) ? "You're attending" : (r.maybe || []).includes(u.id) ? "You're tentative" : ""; return k ? ` · <span class="you">${k}</span>` : ""; };
+document.addEventListener("click", async ev => {
+  const b = ev.target.closest("[data-del]"); if (!b) return;
+  ev.preventDefault(); ev.stopPropagation();
+  if (!b.classList.contains("armed")) { b.classList.add("armed"); b.textContent = "Confirm delete"; setTimeout(() => { if (b.isConnected && !b.disabled) { b.classList.remove("armed"); b.textContent = "Delete"; } }, 4000); return; }
+  b.disabled = true; b.textContent = "Deleting…";
+  try {
+    const r = await fetch(AUTH_URL + "/delete", {method: "POST", headers: {"Content-Type": "application/json", Authorization: `Bearer ${SESSION.token}`}, body: JSON.stringify({message_id: b.dataset.del})});
+    const data = await r.json(); if (!r.ok) throw new Error(data.error);
+    DELETED.add(b.dataset.del); try { sessionStorage.setItem("twrg_deleted", JSON.stringify([...DELETED])); } catch {}
+    OPS = OPS.filter(o => !DELETED.has(String(o.message_id))); drawSched(); drawNext(); drawOrders();
+    toast("Event deleted. It's removed from Discord too.");
+  } catch (e) { b.disabled = false; b.classList.remove("armed"); b.textContent = "Delete"; toast(e.message || "Could not delete. Try again."); }
+}, true);
+
 let OPS = [], filter = "all", sel = null;
 const now = () => Date.now();
 const upcoming = () => OPS.filter(o => o.status === "active" && new Date(o.at) > now()).sort((a, b) => new Date(a.at) - new Date(b.at));
@@ -306,7 +378,7 @@ const matches = o => filter === "all" || o.type === filter;
 const drawSched = () => {
   const list = upcoming().filter(matches);
   $("#sl").innerHTML = list.length ? list.map(o => { const d = new Date(o.at); const n = (o.rsvp?.yes || []).length;
-    return `<li><div class="when"><b>${esc(fmtT.format(d))}</b><span>${esc(fmtD.format(d))}</span></div><div class="what"><h3>${esc(o.name)}</h3><p><span class="kind ${o.type === "Operation" ? "op" : ""}">${esc(o.type)}</span>${esc(o.game)} · ${esc(o.author)} · ${n} attending</p>${o.type === "Training" && o.description ? `<p>${esc(o.description.slice(0, 160))}${o.description.length > 160 ? "…" : ""}</p>` : ""}${o.type === "Operation" ? `<a class="btn" href="#briefings" data-no="${esc(o.no)}">Read OPORD</a>` : ""}</div></li>`; }).join("")
+    return `<li><div class="when"><b>${esc(fmtT.format(d))}</b><span>${esc(fmtD.format(d))}</span></div><div class="what"><h3>${esc(o.name)}</h3><p><span class="kind ${o.type === "Operation" ? "op" : ""}">${esc(o.type)}</span>${esc(o.game)} · ${esc(o.author)} · ${n} attending${youTag(o)}</p>${o.type === "Training" && o.description ? `<p>${esc(o.description.slice(0, 160))}${o.description.length > 160 ? "…" : ""}</p>` : ""}${o.type === "Operation" ? `<a class="btn" href="#briefings" data-no="${esc(o.no)}">Read OPORD</a>` : ""}${delBtn(o)}</div></li>`; }).join("")
     : `<li class="none"><b>Nothing scheduled${filter === "all" ? "" : " in this category"} yet</b>Members post events in Discord with <code>/create</code>, and they appear here.</li>`;
   drawCal();
 };
@@ -329,7 +401,7 @@ const drawCal = () => {
   $("#calDays").innerHTML = cells.join("");
   const sel = byDay[selDay] || [];
   const [sy, sm, sd] = selDay.split("-").map(Number);
-  $("#dayInfo").innerHTML = `<h4>${esc(new Date(sy, sm - 1, sd).toLocaleDateString("en-US", {weekday: "long", month: "long", day: "numeric"}))}</h4>` + (sel.length ? sel.map(o => `<p><b>${esc(fmtT.format(new Date(o.at)))} · ${esc(o.name)}</b><br>${esc(o.type)} · ${esc(o.game)} · ${(o.rsvp?.yes || []).length} attending${o.status !== "active" ? " · cancelled" : ""}${o.type === "Operation" ? ` · <a href="#briefings" data-no="${esc(o.no)}">Read OPORD</a>` : ""}</p>`).join("") : `<p>No events on this day.</p>`);
+  $("#dayInfo").innerHTML = `<h4>${esc(new Date(sy, sm - 1, sd).toLocaleDateString("en-US", {weekday: "long", month: "long", day: "numeric"}))}</h4>` + (sel.length ? sel.map(o => `<p><b>${esc(fmtT.format(new Date(o.at)))} · ${esc(o.name)}</b><br>${esc(o.type)} · ${esc(o.game)} · ${(o.rsvp?.yes || []).length} attending${o.status !== "active" ? " · cancelled" : ""}${o.type === "Operation" ? ` · <a href="#briefings" data-no="${esc(o.no)}">Read OPORD</a>` : ""}${youTag(o)}${delBtn(o)}</p>`).join("") : `<p>No events on this day.</p>`);
 };
 $("#calPrev").addEventListener("click", () => { calM--; if (calM < 0) { calM = 11; calY--; } drawCal(); });
 $("#calNext").addEventListener("click", () => { calM++; if (calM > 11) { calM = 0; calY++; } drawCal(); });
@@ -381,20 +453,28 @@ const drawOrders = () => {
   if (sel === null || !list.some(o => o.no === sel)) sel = (upcoming().find(o => o.type === "Operation") || list[0]).no;
   $("#orders").innerHTML = list.map(o => { const past = new Date(o.at) < now() || o.status !== "active";
     return `<button type="button" data-no="${esc(o.no)}" aria-pressed="${o.no === sel}"><b>${esc(o.name)}</b><span>OPORD ${esc(String(o.no).padStart(3, "0"))} · ${esc(fmtD.format(new Date(o.at)))}${o.status !== "active" ? " · cancelled" : past ? " · complete" : ""}</span></button>`; }).join("");
-  drawPaper(list.find(o => o.no === sel));
+  const cur = list.find(o => o.no === sel); drawPaper(cur);
+  if (isFounder() && cur) $("#paper").insertAdjacentHTML("beforeend", `<p style="text-align:right;margin-top:16px">${delBtn(cur)}</p>`);
 };
 $("#orders").addEventListener("click", ev => { const b = ev.target.closest("[data-no]"); if (b) { sel = Number(b.dataset.no); drawOrders(); } });
 
 // ---------- load posted operations ----------
 const loadOps = async () => {
-  try { const r = await fetch("ops.json", {cache: "no-store"}); OPS = r.ok ? await r.json() : []; if (!Array.isArray(OPS)) OPS = []; }
-  catch { OPS = []; }
+  OPS = [];
+  // Live copy straight from GitHub (updates within seconds); falls back to the site's own ops.json.
+  // Discord IDs are longer than JavaScript numbers can hold, so read them as text.
+  const parse = t => JSON.parse(t.replace(/"(message_id|channel_id|thread_id|guild_id)"\s*:\s*(\d+)/g, '"$1":"$2"'));
+  try { const r = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/ops.json?t=${Date.now()}`, {headers: {Accept: "application/vnd.github.raw+json"}, cache: "no-store"}); if (r.ok) OPS = parse(await r.text()); } catch {}
+  if (!Array.isArray(OPS) || !OPS.length) { try { const r = await fetch("ops.json", {cache: "no-store"}); OPS = r.ok ? parse(await r.text()) : []; } catch { OPS = []; } }
+  if (!Array.isArray(OPS)) OPS = [];
+  OPS = OPS.filter(o => !DELETED.has(String(o.message_id)));
   if (!firstLoad) { firstLoad = true; const nx = upcoming()[0]; if (nx && !OPS.some(o => dayKey(new Date(o.at)) === todayKey)) { selDay = dayKey(new Date(nx.at)); calY = Number(selDay.slice(0, 4)); calM = Number(selDay.slice(5, 7)) - 1; } }
   drawSched(); drawNext(); drawOrders();
 };
 let firstLoad = false;
-loadOps();
-const refresh = setInterval(loadOps, 120000);
+drawAcct();
+loadOps().then(finishSignIn);
+const refresh = setInterval(loadOps, 60000);
 
 // ---------- YouTube: long-form uploads only (works when hosted on your own domain) ----------
 const inArtifact = /claude|anthropic/.test(location.hostname) || window.top !== window;

@@ -160,5 +160,26 @@
     "image": "training_07_convoy.jpg",
     "message_id": 1579045771775582340,
     "channel_id": 1579025769836060722
+  },
+  {
+    "type": "Training",
+    "game": "Arma Reforger",
+    "at": "2026-12-07T06:30:00+00:00",
+    "name": ";l",
+    "description": ";",
+    "no": 7,
+    "author": "IntxrnalTG",
+    "author_id": "814309881150308382",
+    "status": "active",
+    "reminded": false,
+    "created": "2026-12-06T08:07:30.504862+00:00",
+    "rsvp": {
+      "yes": [],
+      "maybe": [],
+      "no": []
+    },
+    "image": "training_01_range.jpg",
+    "message_id": 1579046622443086041,
+    "channel_id": 1579025769836060722
   }
 ]

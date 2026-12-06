@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWRG Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a unit's home base, quiet and serious, night ops
+   IDEA a night-vision operations board: white phosphor on black, mission folders, schedule board
+   PICTURE the two-operator night shot full bleed, next-op card set into it
+   COLOUR black ground, white phosphor ink, steel greys, one signal red for live and next
+   TYPE Archivo expanded heavy for display, Inter for text
+   LAYOUT hero full bleed with title low-left and next-op card right; bands below; phone stacks title, card */
+:root{color-scheme:dark;--bg:#07090a;--panel:#0f1314;--line:#22292b;--ink:#e9f2f0;--mute:#97a3a6;--steel:#5e6a6d;--red:#d24a3c;--glow:#f2fbf8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:118%;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+a{color:var(--ink)}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:62ch;margin:12px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--steel)}.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.btn.solid{background:var(--ink);color:#07090a;border-color:var(--ink)}
+.chip{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#07090a;border-color:var(--ink)}
+.note{font-size:13px;color:var(--steel);margin-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px Archivo,sans-serif;font-stretch:120%}
+.brand img{width:38px;height:38px}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--mute);font-size:15px}
+.links a:hover{color:var(--ink);background:var(--panel)}
+@media(max-width:820px){.links a:not(.keep){display:none}}
+</style>
+<nav aria-label="Main">
+  <a class="brand" href="#top"><img src="logo.png" alt="">TWRG Network</a>
+  <div class="links">
+    <a href="#schedule">Schedule</a><a href="#tactics">Tactics</a><a href="#briefings">Briefings</a><a href="#media">Media</a><a href="#unit">Tiers</a>
+    <a class="keep btn solid" href="#join" style="color:#07090a;padding:10px 16px">Join</a>
+  </div>
+</nav>
+
+<style>
+.hero{position:relative;min-height:min(86svh,780px);display:grid;align-items:end;background:#000 url(hero.jpg) center 35%/cover no-repeat;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,10,.15) 40%,rgba(7,9,10,.92))}
+.hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(44px,7vw,84px);font-stretch:125%}
+.hero p{font-size:18px;color:#c9d4d2;margin:14px 0 22px;max-width:46ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.next{background:rgba(10,13,14,.86);border:1px solid var(--line);border-radius:14px;padding:22px}
+.next .tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.next .tag i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+.next h3{font-size:26px;margin:10px 0 4px}
+.next .meta{color:var(--mute);font-size:15px}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.count div{background:#000;border:1px solid var(--line);border-radius:8px;padding:10px 4px;text-align:center}
+.count b{display:block;font:800 clamp(24px,3vw,32px) Archivo,sans-serif;font-variant-numeric:tabular-nums;color:var(--glow);text-shadow:0 0 14px rgba(242,251,248,.35)}
+.count span{font-size:12px;color:var(--mute)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{background-position:62% 30%}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>TWRG Network</h1>
+      <p>Tactical Warfare Research Group. A structured milsim and military strategy unit, where tactics are tested.</p>
+      <div class="cta"><a class="btn solid" href="#join">Join the unit</a><a class="btn" href="#schedule">See the schedule</a></div>
+    </div>
+    <aside class="next" aria-live="polite">
+      <span class="tag"><i></i>Next operation</span>
+      <h3 id="nTitle">Loading</h3>
+      <div class="meta" id="nMeta"></div>
+      <div class="count"><div><b id="cD">0</b><span>days</span></div><div><b id="cH">0</b><span>hours</span></div><div><b id="cM">0</b><span>min</span></div><div><b id="cS">0</b><span>sec</span></div></div>
+    </aside>
+  </div>
+</header>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.sched{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sched li{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.when b{display:block;font:800 30px Archivo,sans-serif;font-stretch:115%;white-space:nowrap}
+.when span{color:var(--mute);font-size:14px;white-space:nowrap}
+.what h3{font-size:20px;font-stretch:110%}
+.what p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.kind{display:inline-block;font-size:12px;padding:2px 8px;border-radius:4px;border:1px solid var(--line);color:var(--mute);margin-right:6px}
+.kind.op{border-color:var(--red);color:#f0a59c}
+.sched li.none{display:block;padding:28px 0;color:var(--mute)}
+.sched li.none b{display:block;color:var(--ink);font:800 20px Archivo,sans-serif;font-stretch:110%;margin-bottom:6px}
+code{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:14px}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.uph{font-size:20px;font-stretch:110%;margin-bottom:10px}
+.sgrid .sched li{grid-template-columns:6.8em minmax(0,1fr);gap:14px}
+.sgrid .when b{font-size:24px}
+.sgrid .what .btn{margin-top:10px;min-height:40px;padding:8px 14px}
+.cal{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.calhead h3{font-size:22px;font-stretch:112%}
+.calhead .btn{width:44px;justify-content:center;padding:0;font-size:22px}
+.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow span{font-size:13px;color:var(--mute);text-align:center;padding-bottom:6px}
+.day{min-height:92px;background:#0a0d0e;border:1px solid var(--line);border-radius:8px;padding:6px;text-align:left;color:var(--ink);font:13px Inter,sans-serif;cursor:pointer;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.day.out{opacity:.35}
+.day.today{border-color:var(--ink)}
+.day[aria-pressed=true]{background:#18201f;border-color:var(--glow)}
+.day .d{font-weight:600}
+.pill{display:block;font-size:12px;line-height:1.3;padding:2px 5px;border-radius:4px;background:#26302f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill.op{background:color-mix(in srgb,var(--red) 32%,#0a0d0e);color:#ffd9d4}
+.pill.x{text-decoration:line-through;opacity:.6}
+.dots{display:none;gap:3px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--mute)}.dots i.op{background:var(--red)}
+.dayinfo{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.dayinfo h4{margin:0 0 8px;font:700 16px Archivo,sans-serif;font-stretch:110%}
+.dayinfo p{margin:0 0 8px;color:var(--mute);font-size:15px}
+.dayinfo b{color:var(--ink)}
+@media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.day{min-height:52px;align-items:center}.pill{display:none}.dots{display:flex}}
+@media(max-width:640px){.sched li,.sgrid .sched li{grid-template-columns:minmax(0,1fr);gap:6px}.when b,.sgrid .when b{font-size:22px;display:inline;margin-right:10px}}
+</style>
+<section class="band" id="schedule">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Schedule</h2><p class="lede">Operations and training posted by TWRG members with the unit bot. All times Central.</p></div>
+      <div class="filters" id="sf" role="group" aria-label="Filter schedule">
+        <button class="chip" aria-pressed="true" data-f="all">All</button><button class="chip" aria-pressed="false" data-f="Operation">Operations</button><button class="chip" aria-pressed="false" data-f="Training">Training</button>
+      </div>
+    </div>
+    <div class="sgrid">
+      <div class="cal" aria-label="Calendar">
+        <div class="calhead"><button class="btn" type="button" id="calPrev" aria-label="Previous month">‹</button><h3 id="calTitle"></h3><button class="btn" type="button" id="calNext" aria-label="Next month">›</button></div>
+        <div class="dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        <div class="days" id="calDays"></div>
+        <div class="dayinfo" id="dayInfo" aria-live="polite"></div>
+      </div>
+      <div><h3 class="uph">Upcoming</h3><ul class="sched" id="sl"><li class="none">Loading the schedule…</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#tactics{background:var(--panel);border-block:1px solid var(--line)}
+.soon{margin-top:24px;border:1px dashed var(--steel);border-radius:14px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.soon svg{width:72px;height:72px}
+.soon h3{font-size:24px;font-stretch:112%}
+.soon p{margin:6px 0 0;color:var(--mute)}
+@media(max-width:560px){.soon{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="tactics">
+  <div class="wrap">
+    <h2>Tactics library</h2>
+    <div class="soon">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="10" y="8" width="46" height="58" rx="4" fill="none" stroke="#97a3a6" stroke-width="3"/><path d="M20 24h26M20 34h26M20 44h16" stroke="#5e6a6d" stroke-width="3" stroke-linecap="round"/><circle cx="54" cy="54" r="12" fill="#07090a" stroke="#e9f2f0" stroke-width="3"/><path d="M54 48v7l4 3" stroke="#e9f2f0" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <div><h3>The library is being written</h3><p>TWRG's drills and doctrine will be published here as the unit tests and approves them.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.bwrap{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.orders{display:grid;gap:8px}
+.orders button{text-align:left;min-height:56px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:15px Inter,sans-serif;cursor:pointer}
+.orders button[aria-pressed=true]{border-color:var(--ink);background:#141a1b}
+.orders button b{display:block;font:800 16px Archivo,sans-serif;font-stretch:110%}
+.orders button span{color:var(--mute);font-size:13px}
+.orders p{color:var(--mute);font-size:14px;margin:0}
+.paper{background:#eceee8;color:#151817;border-radius:4px;padding:clamp(22px,4vw,48px);font:15px/1.6 "Courier Prime","Courier New",monospace;box-shadow:0 2px 0 #0006}
+.paper .cls{text-align:center;font-weight:700;letter-spacing:.06em}
+.paper .hdr{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:18px 0}
+.paper h3{font:700 18px "Courier Prime","Courier New",monospace;text-align:center;margin:18px 0 6px}
+.paper h4{font:700 15px "Courier Prime","Courier New",monospace;margin:20px 0 4px}
+.paper p{margin:0;white-space:pre-line}
+.paper .blank{color:#7b827f}
+.paper .sig{margin-top:28px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<section class="band" id="briefings">
+  <div class="wrap">
+    <h2>Mission briefings</h2>
+    <p class="lede">Every operation is issued as a five-paragraph operation order in the US Army format. Members write them in Discord with <code>/create</code> and they appear here.</p>
+    <div class="bwrap">
+      <div class="orders" id="orders" role="group" aria-label="Posted orders"><p>Loading orders…</p></div>
+      <article class="paper" id="paper" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<style>
+#media{background:var(--panel);border-block:1px solid var(--line)}
+.player{margin-top:24px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:24px}
+.player iframe{width:100%;height:100%;border:0}
+.player p{color:var(--mute);max-width:52ch;margin:10px auto 18px}
+.series{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.series a{display:block;text-decoration:none;background:#0a0d0e;border:1px solid var(--line);border-radius:12px;padding:20px}
+.series a:hover{border-color:var(--steel)}
+.series h3{font-size:19px;font-stretch:110%}
+.series p{margin:6px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:760px){.series{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="media">
+  <div class="wrap">
+    <div class="head"><div><h2>Latest videos</h2><p class="lede">Full-length uploads from the TWRG Network YouTube channel. Shorts live on TikTok.</p></div><a class="btn" href="https://www.youtube.com/@TWRGNetwork">Open the channel</a></div>
+    <div class="player" id="player">
+      <div><h3 style="font-size:24px">Uploads appear here automatically</h3><p>Once the site runs on your own domain, this player pulls every new long-form video from the channel. Shorts are left out.</p><a class="btn solid" href="https://www.youtube.com/@TWRGNetwork/videos">Watch on YouTube</a></div>
+    </div>
+    <div class="series">
+      <a href="https://www.youtube.com/@TWRGNetwork/videos"><h3>TWRG Ops</h3><p>Full operations from step-off to extraction, with real comms.</p></a>
+      <a href="https://www.youtube.com/@TWRGNetwork/videos"><h3>TWRG Research</h3><p>One question per video, tested in game until we have an answer.</p></a>
+      <a href="https://www.youtube.com/@TWRGNetwork/videos"><h3>TWRG Briefings</h3><p>Strategy breakdowns and after-action reviews from the Strategy Division.</p></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.tier{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:10px;align-content:start}
+.tier .n{font:900 clamp(48px,6vw,72px)/1 Archivo,sans-serif;font-stretch:125%;color:var(--glow)}
+.tier:nth-child(2) .n{color:#c3ccca}.tier:nth-child(3) .n{color:var(--mute)}
+.tier h3{font-size:22px;font-stretch:112%}
+.tier p{margin:0;color:var(--mute)}
+@media(max-width:760px){.tiers{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="unit">
+  <div class="wrap">
+    <h2>Unit tiers</h2>
+    <p class="lede">TWRG is organized like US special operations: three tiers of units, each harder to get into than the last. Everyone starts in Tier 3 and earns their way up through selection.</p>
+    <div class="tiers">
+      <div class="tier"><span class="n">1</span><h3>Tier 1</h3><p><b style="color:var(--ink)">Special mission unit.</b> The smallest and most selective element, by invitation and selection only. Takes the hardest jobs: direct action, hostage rescue, high-value targets and missions no one else can do.</p></div>
+      <div class="tier"><span class="n">2</span><h3>Tier 2</h3><p><b style="color:var(--ink)">Special operations forces.</b> Qualified through a selection course. Leads raids, airborne and air assault insertions, reconnaissance and specialist roles, working ahead of the main force.</p></div>
+      <div class="tier"><span class="n">3</span><h3>Tier 3</h3><p><b style="color:var(--ink)">Conventional forces.</b> Line infantry, armor, aviation and support. The backbone of every large operation, and where every member starts.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#join{background:var(--ink);color:#07090a}
+#join h2,#join h3{color:#07090a}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0}
+.steps div{border-top:3px solid #07090a;padding-top:14px}
+.steps h3{font-size:20px;font-stretch:110%}
+.steps p{margin:6px 0 0;color:#3c4547}
+#join .btn{background:#07090a;color:var(--ink);border-color:#07090a}
+#join .btn.alt{background:transparent;color:#07090a}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+footer{padding:36px max(5vw,16px);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer nav{position:static;padding:0;background:none;border:0;backdrop-filter:none;display:flex;gap:14px;flex-wrap:wrap}
+footer a{color:var(--mute);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+footer a:hover{color:var(--ink)}
+</style>
+<section class="band" id="join">
+  <div class="wrap">
+    <h2>Join the unit</h2>
+    <p class="lede" style="color:#3c4547">TWRG is open to everyone 18 and over who values teamwork, discipline and clear comms.</p>
+    <div class="steps">
+      <div><h3>Read the code</h3><p>Respect for all, follow the chain of command, keep comms clean, no cheats or exploits.</p></div>
+      <div><h3>Apply in Discord</h3><p>Post the membership form in the applications channel. Staff reply within a few days.</p></div>
+      <div><h3>Qualify</h3><p>Complete basic training for your division and you join the unit as Tier 3.</p></div>
+    </div>
+    <div class="cta"><a class="btn" href="#join">Join the Discord</a><a class="btn alt" href="https://www.youtube.com/@TWRGNetwork">Watch first</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" style="color:var(--ink)"><img src="logo.png" alt="">TWRG Network <span style="color:var(--steel);font:500 14px Inter,sans-serif">Est. 2026</span></a>
+    <nav aria-label="Social"><a href="https://www.youtube.com/@TWRGNetwork">YouTube</a><a href="https://www.tiktok.com/@TWRGNetwork">TikTok</a><a href="#join">Discord</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+// ---------- settings ----------
+const YT_CHANNEL_ID = ""; // "UC..." from YouTube Studio > Settings > Channel > Advanced settings
+const DISCORD_INVITE = ""; // "https://discord.gg/..."
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+if (DISCORD_INVITE.startsWith("https://")) document.querySelectorAll('a[href="#join"]').forEach(a => { if (/Discord/.test(a.textContent)) a.href = DISCORD_INVITE; });
+
+const fmtD = new Intl.DateTimeFormat("en-US", {weekday: "short", month: "short", day: "numeric", timeZone: "America/Chicago"});
+const fmtT = new Intl.DateTimeFormat("en-US", {hour: "numeric", minute: "2-digit", timeZone: "America/Chicago"});
+const fmtLong = new Intl.DateTimeFormat("en-US", {weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago"});
+const dtg = d => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", {timeZone: "America/Chicago", day: "2-digit", hour: "2-digit", minute: "2-digit", month: "short", year: "2-digit", hourCycle: "h23", timeZoneName: "short"}).formatToParts(d).map(x => [x.type, x.value]));
+  return `${p.day}${p.hour}${p.minute}${p.timeZoneName === "CDT" ? "R" : "S"} ${String(p.month).toUpperCase()} ${p.year}`;
+};
+
+let OPS = [], filter = "all", sel = null;
+const now = () => Date.now();
+const upcoming = () => OPS.filter(o => o.status === "active" && new Date(o.at) > now()).sort((a, b) => new Date(a.at) - new Date(b.at));
+
+// ---------- schedule ----------
+const dayKey = d => new Intl.DateTimeFormat("en-CA", {timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit"}).format(d);
+const matches = o => filter === "all" || o.type === filter;
+const drawSched = () => {
+  const list = upcoming().filter(matches);
+  $("#sl").innerHTML = list.length ? list.map(o => { const d = new Date(o.at); const n = (o.rsvp?.yes || []).length;
+    return `<li><div class="when"><b>${esc(fmtT.format(d))}</b><span>${esc(fmtD.format(d))}</span></div><div class="what"><h3>${esc(o.name)}</h3><p><span class="kind ${o.type === "Operation" ? "op" : ""}">${esc(o.type)}</span>${esc(o.game)} · ${esc(o.author)} · ${n} attending</p>${o.type === "Training" && o.description ? `<p>${esc(o.description.slice(0, 160))}${o.description.length > 160 ? "…" : ""}</p>` : ""}${o.type === "Operation" ? `<a class="btn" href="#briefings" data-no="${esc(o.no)}">Read OPORD</a>` : ""}</div></li>`; }).join("")
+    : `<li class="none"><b>Nothing scheduled${filter === "all" ? "" : " in this category"} yet</b>Members post events in Discord with <code>/create</code>, and they appear here.</li>`;
+  drawCal();
+};
+// ---------- calendar ----------
+const todayKey = dayKey(new Date());
+let calY = Number(todayKey.slice(0, 4)), calM = Number(todayKey.slice(5, 7)) - 1, selDay = todayKey;
+const drawCal = () => {
+  const first = new Date(calY, calM, 1), startDow = first.getDay(), dim = new Date(calY, calM + 1, 0).getDate();
+  $("#calTitle").textContent = first.toLocaleDateString("en-US", {month: "long", year: "numeric"});
+  const byDay = {};
+  OPS.filter(matches).forEach(o => { const k = dayKey(new Date(o.at)); (byDay[k] = byDay[k] || []).push(o); });
+  Object.values(byDay).forEach(a => a.sort((x, y) => new Date(x.at) - new Date(y.at)));
+  const cells = [];
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(calY, calM, i - startDow + 1); if (i >= 35 && d.getMonth() !== calM) break;
+    const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const ev = byDay[k] || [];
+    cells.push(`<button type="button" class="day${d.getMonth() !== calM ? " out" : ""}${k === todayKey ? " today" : ""}" data-k="${k}" aria-pressed="${k === selDay}" aria-label="${esc(d.toDateString())}, ${ev.length} events"><span class="d">${d.getDate()}</span>${ev.slice(0, 2).map(o => `<span class="pill${o.type === "Operation" ? " op" : ""}${o.status !== "active" ? " x" : ""}">${esc(fmtT.format(new Date(o.at)).replace(":00", ""))} ${esc(o.name)}</span>`).join("")}${ev.length > 2 ? `<span class="pill">+${ev.length - 2} more</span>` : ""}<span class="dots">${ev.slice(0, 4).map(o => `<i class="${o.type === "Operation" ? "op" : ""}"></i>`).join("")}</span></button>`);
+  }
+  $("#calDays").innerHTML = cells.join("");
+  const sel = byDay[selDay] || [];
+  const [sy, sm, sd] = selDay.split("-").map(Number);
+  $("#dayInfo").innerHTML = `<h4>${esc(new Date(sy, sm - 1, sd).toLocaleDateString("en-US", {weekday: "long", month: "long", day: "numeric"}))}</h4>` + (sel.length ? sel.map(o => `<p><b>${esc(fmtT.format(new Date(o.at)))} · ${esc(o.name)}</b><br>${esc(o.type)} · ${esc(o.game)} · ${(o.rsvp?.yes || []).length} attending${o.status !== "active" ? " · cancelled" : ""}${o.type === "Operation" ? ` · <a href="#briefings" data-no="${esc(o.no)}">Read OPORD</a>` : ""}</p>`).join("") : `<p>No events on this day.</p>`);
+};
+$("#calPrev").addEventListener("click", () => { calM--; if (calM < 0) { calM = 11; calY--; } drawCal(); });
+$("#calNext").addEventListener("click", () => { calM++; if (calM > 11) { calM = 0; calY++; } drawCal(); });
+$("#calDays").addEventListener("click", ev => { const b = ev.target.closest("[data-k]"); if (!b) return; selDay = b.dataset.k; drawCal(); });
+$("#dayInfo").addEventListener("click", ev => { const a = ev.target.closest("[data-no]"); if (a) { sel = Number(a.dataset.no); drawOrders(); } });
+$("#sf").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; filter = b.dataset.f; $("#sf").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawSched(); });
+$("#sl").addEventListener("click", ev => { const a = ev.target.closest("[data-no]"); if (a) { sel = Number(a.dataset.no); drawOrders(); } });
+
+// ---------- next operation countdown ----------
+let nextOp = null;
+const tick = () => {
+  if (!nextOp) return;
+  let s = Math.max(0, Math.floor((new Date(nextOp.at) - now()) / 1000));
+  const d = Math.floor(s / 86400); s -= d * 86400; const h = Math.floor(s / 3600); s -= h * 3600; const m = Math.floor(s / 60);
+  $("#cD").textContent = d; $("#cH").textContent = String(h).padStart(2, "0"); $("#cM").textContent = String(m).padStart(2, "0"); $("#cS").textContent = String(s - m * 60).padStart(2, "0");
+};
+const drawNext = () => {
+  const up = upcoming(); nextOp = up.find(o => o.type === "Operation") || up[0] || null;
+  if (nextOp) { $("#nTitle").textContent = nextOp.name; $("#nMeta").textContent = `${fmtD.format(new Date(nextOp.at))}, ${fmtT.format(new Date(nextOp.at))} CT · ${nextOp.game}`; $(".count").hidden = false; tick(); }
+  else { $("#nTitle").textContent = "No operation posted"; $("#nMeta").textContent = "The next order will show here as soon as it is issued."; $(".count").hidden = true; }
+};
+const timer = setInterval(tick, 1000);
+
+// ---------- operation orders ----------
+const blank = t => `<span class="blank">${esc(t)}</span>`;
+const TEMPLATE = {name: "", no: null, game: "", author: "", taskorg: "", situation: "", mission: "", execution: "", sustainment: "", command: ""};
+const para = (title, text, hint) => `<h4>${title}</h4><p>${text ? esc(text) : blank(hint)}</p>`;
+const drawPaper = o => {
+  const t = !o; o = o || TEMPLATE;
+  const at = o.at ? new Date(o.at) : null;
+  $("#paper").innerHTML = `<div class="cls">UNCLASSIFIED</div>
+  <div class="hdr"><span>Copy 1 of 1 copies<br>TWRG Network<br>${o.game ? esc(o.game) + " area of operations" : blank("Place of issue")}</span><span style="text-align:right">${o.created ? esc(dtg(new Date(o.created))) : blank("Date-time group")}<br>${t ? blank("Message reference number") : "OPORD " + String(o.no).padStart(3, "0")}</span></div>
+  <h3>OPERATION ORDER ${t ? "___" : String(o.no).padStart(3, "0")} (${o.name ? esc(o.name.toUpperCase()) : "OPERATION NAME"})</h3>
+  <p>References: ${o.game ? esc(o.game) + " map" : blank("Maps and documents")}</p>
+  <p>Time zone used throughout the order: Central${at ? (dtg(at).includes("R ") ? " (Romeo)" : " (Sierra)") : ""}</p>
+  <p>Step-off: ${at ? esc(dtg(at) + " · " + fmtLong.format(at) + " CT") : blank("Date and time")}</p>
+  ${para("Task organization", o.taskorg, "Command, sections, attachments")}
+  ${para("1. SITUATION", o.situation, "a. Area of operations  b. Enemy forces  c. Friendly forces  d. Attachments and detachments")}
+  ${para("2. MISSION", o.mission, "Who, what, when, where and why, in one sentence")}
+  ${para("3. EXECUTION", o.execution, "Commander's intent  a. Concept of operations  b. Scheme of movement and maneuver  c. Scheme of fires  d. Tasks to subordinate units  e. Coordinating instructions")}
+  ${para("4. SUSTAINMENT", o.sustainment, "a. Logistics  b. Medical  c. Personnel")}
+  ${para("5. COMMAND AND SIGNAL", o.command, "a. Command  b. Control  c. Signal")}
+  <div class="sig">ACKNOWLEDGE:<br><br>${o.author ? esc(o.author) : blank("Commander")}<br>Commanding</div>
+  <div class="cls" style="margin-top:24px">UNCLASSIFIED</div>`;
+};
+const drawOrders = () => {
+  const list = OPS.filter(o => o.type === "Operation").sort((a, b) => new Date(b.at) - new Date(a.at));
+  if (!list.length) { $("#orders").innerHTML = `<p>No orders have been issued yet. This blank order shows the format every TWRG operation uses.</p>`; drawPaper(null); return; }
+  if (sel === null || !list.some(o => o.no === sel)) sel = (upcoming().find(o => o.type === "Operation") || list[0]).no;
+  $("#orders").innerHTML = list.map(o => { const past = new Date(o.at) < now() || o.status !== "active";
+    return `<button type="button" data-no="${esc(o.no)}" aria-pressed="${o.no === sel}"><b>${esc(o.name)}</b><span>OPORD ${esc(String(o.no).padStart(3, "0"))} · ${esc(fmtD.format(new Date(o.at)))}${o.status !== "active" ? " · cancelled" : past ? " · complete" : ""}</span></button>`; }).join("");
+  drawPaper(list.find(o => o.no === sel));
+};
+$("#orders").addEventListener("click", ev => { const b = ev.target.closest("[data-no]"); if (b) { sel = Number(b.dataset.no); drawOrders(); } });
+
+// ---------- load posted operations ----------
+const loadOps = async () => {
+  try { const r = await fetch("ops.json", {cache: "no-store"}); OPS = r.ok ? await r.json() : []; if (!Array.isArray(OPS)) OPS = []; }
+  catch { OPS = []; }
+  if (!firstLoad) { firstLoad = true; const nx = upcoming()[0]; if (nx && !OPS.some(o => dayKey(new Date(o.at)) === todayKey)) { selDay = dayKey(new Date(nx.at)); calY = Number(selDay.slice(0, 4)); calM = Number(selDay.slice(5, 7)) - 1; } }
+  drawSched(); drawNext(); drawOrders();
+};
+let firstLoad = false;
+loadOps();
+const refresh = setInterval(loadOps, 120000);
+
+// ---------- YouTube: long-form uploads only (works when hosted on your own domain) ----------
+const inArtifact = /claude|anthropic/.test(location.hostname) || window.top !== window;
+if (YT_CHANNEL_ID.startsWith("UC") && !inArtifact) {
+  $("#player").style.padding = "0";
+  $("#player").innerHTML = `<iframe src="https://www.youtube.com/embed/videoseries?list=${encodeURIComponent("UULF" + YT_CHANNEL_ID.slice(2))}" title="TWRG Network latest videos" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+}
+}
+</script>
+</body>
+</html>

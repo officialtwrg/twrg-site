@@ -1,0 +1,59 @@
+[
+  {
+    "type": "Operation",
+    "game": "Arma Reforger",
+    "at": "2026-12-08T01:00:00+00:00",
+    "name": "Operation Vile",
+    "taskorg": "1-1, 1-2, 1-3",
+    "situation": "Operation is a to go",
+    "mission": "Platoon attack",
+    "execution": "Point Blank",
+    "sustainment": "1x Ressuply",
+    "command": "1-6",
+    "no": 1,
+    "author": "IntxrnalTG",
+    "author_id": "814309881150308382",
+    "status": "active",
+    "reminded": false,
+    "created": "2026-12-06T06:57:50.670034+00:00",
+    "rsvp": {
+      "yes": [
+        "814309881150308382"
+      ],
+      "maybe": [],
+      "no": []
+    },
+    "image": "operation_08_objective.jpg",
+    "message_id": 1579029087211749437,
+    "channel_id": 1579025769836060722
+  },
+  {
+    "type": "Operation",
+    "game": "Arma Reforger",
+    "at": "2026-12-07T13:30:00+00:00",
+    "name": "TTT",
+    "taskorg": "TTT",
+    "situation": "TTT",
+    "mission": "TT",
+    "execution": "TT",
+    "sustainment": "TT",
+    "command": "TT",
+    "no": 2,
+    "author": "IntxrnalTG",
+    "author_id": "814309881150308382",
+    "status": "active",
+    "reminded": false,
+    "created": "2026-12-06T07:11:20.980712+00:00",
+    "rsvp": {
+      "yes": [
+        "814309881150308382"
+      ],
+      "maybe": [],
+      "no": []
+    },
+    "image": "operation_08_objective.jpg",
+    "message_id": 1579032486586093608,
+    "channel_id": 1579025769836060722,
+    "thread_url": "https://discord.com/channels/1578980724092969033/1579032486586093608"
+  }
+]

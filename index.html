@@ -118,8 +118,9 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;pa
 code{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:14px}
 .sgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
 .uph{font-size:20px;font-stretch:110%;margin-bottom:10px}
-.sgrid .sched li{grid-template-columns:6.8em minmax(0,1fr);gap:14px}
-.sgrid .when b{font-size:24px}
+.sgrid .sched li{grid-template-columns:8.2em minmax(0,1fr);gap:14px;align-items:start}
+.sgrid .when b{font-size:21px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.acts:empty{display:none}.acts .btn,.acts .del{margin:0!important}
 .sgrid .what .btn{margin-top:10px;min-height:40px;padding:8px 14px}
 .cal{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
 .calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
@@ -280,8 +281,62 @@ footer a:hover{color:var(--ink)}
     <h2>Join the unit</h2>
     <p class="lede" style="color:#3c4547">TWRG is open to everyone 18 and over who values teamwork, discipline and clear comms.</p>
     <div class="cta"><a class="btn" href="#join">Join the Discord</a><a class="btn alt" href="https://www.youtube.com/@TWRGNetwork">Watch first</a></div>
+    <div id="apply" class="apply">
+      <h3>Apply</h3>
+      <div id="applyGate"><p>Applications are submitted on the TWRG website.</p></div>
+      <form id="appForm" hidden novalidate>
+        <fieldset><legend>Basics</legend>
+          <label class="chk"><input type="checkbox" name="adult" required> I am 18 or older</label>
+          <div class="row2">
+            <label>Time zone<select name="tz" required><option value="">Choose…</option><option>US Eastern</option><option>US Central</option><option>US Mountain</option><option>US Pacific</option><option>Alaska / Hawaii</option><option>UK / Ireland</option><option>Central Europe</option><option>Eastern Europe</option><option>Australia / NZ</option><option>Other</option></select></label>
+            <div class="grp"><span>Microphone</span><label class="chk"><input type="radio" name="mic" value="Yes" required> Yes</label><label class="chk"><input type="radio" name="mic" value="No"> No</label></div>
+          </div>
+          <div class="grp"><span>Games you play</span><label class="chk"><input type="checkbox" name="games" value="Arma Reforger"> Arma Reforger</label><label class="chk"><input type="checkbox" name="games" value="Bellum"> Bellum</label></div>
+        </fieldset>
+        <fieldset><legend>Experience</legend>
+          <div class="row2">
+            <label>Hours in Arma Reforger<select name="hoursReforger"><option>None</option><option>Under 50</option><option>50–200</option><option>200–500</option><option>500+</option></select></label>
+            <label>Hours in Bellum<select name="hoursBellum"><option>None</option><option>Under 50</option><option>50–200</option><option>200–500</option><option>500+</option></select></label>
+          </div>
+          <div class="grp"><span>Roles you like</span><label class="chk"><input type="checkbox" name="roles" value="Rifleman"> Rifleman</label><label class="chk"><input type="checkbox" name="roles" value="Medic"> Medic</label><label class="chk"><input type="checkbox" name="roles" value="Machine gunner"> Machine gunner</label><label class="chk"><input type="checkbox" name="roles" value="Marksman"> Marksman</label><label class="chk"><input type="checkbox" name="roles" value="Team leader"> Team leader</label><label class="chk"><input type="checkbox" name="roles" value="Squad leader"> Squad leader</label><label class="chk"><input type="checkbox" name="roles" value="Radio / JTAC"> Radio / JTAC</label><label class="chk"><input type="checkbox" name="roles" value="Vehicle crew"> Vehicle crew</label><label class="chk"><input type="checkbox" name="roles" value="Pilot"> Pilot</label></div>
+          <label>Past milsim units <small>(optional)</small><textarea name="units" rows="2" maxlength="500" placeholder="Unit names, how long, what you did"></textarea></label>
+        </fieldset>
+        <fieldset><legend>Availability</legend>
+          <div class="grp"><span>Days</span><label class="chk"><input type="checkbox" name="days" value="Mon"> Mon</label><label class="chk"><input type="checkbox" name="days" value="Tue"> Tue</label><label class="chk"><input type="checkbox" name="days" value="Wed"> Wed</label><label class="chk"><input type="checkbox" name="days" value="Thu"> Thu</label><label class="chk"><input type="checkbox" name="days" value="Fri"> Fri</label><label class="chk"><input type="checkbox" name="days" value="Sat"> Sat</label><label class="chk"><input type="checkbox" name="days" value="Sun"> Sun</label></div>
+          <div class="grp"><span>Usual times</span><label class="chk"><input type="checkbox" name="times" value="Mornings"> Mornings</label><label class="chk"><input type="checkbox" name="times" value="Afternoons"> Afternoons</label><label class="chk"><input type="checkbox" name="times" value="Evenings"> Evenings</label><label class="chk"><input type="checkbox" name="times" value="Late night"> Late night</label></div>
+        </fieldset>
+        <fieldset><legend>Motivation</legend>
+          <label>Why do you want to join TWRG?<textarea name="why" rows="4" maxlength="1000" required minlength="20"></textarea></label>
+          <label>How did you find us?<select name="source"><option value="">Choose…</option><option>YouTube</option><option>TikTok</option><option>A friend</option><option>Discord server list</option><option>Other</option></select></label>
+          <label class="chk"><input type="checkbox" name="agree" required> I have read and agree to the TWRG code of conduct</label>
+        </fieldset>
+        <p id="appErr" class="err" role="alert"></p>
+        <button class="btn" type="submit">Submit application</button>
+      </form>
+    </div>
   </div>
 </section>
+<style>
+.apply{color-scheme:light;margin-top:44px;padding-top:32px;border-top:2px solid #07090a;max-width:760px}
+.apply h3{font-size:28px;font-stretch:115%;margin-bottom:8px}
+.apply p{color:#3c4547}
+.apply fieldset{border:0;border-top:1px solid #b9c3c1;margin:22px 0 0;padding:16px 0 0;display:grid;gap:14px}
+.apply legend{font:800 13px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#07090a;padding-right:10px}
+.apply label{display:grid;gap:6px;font-weight:600;color:#07090a;font-size:15px}
+.apply small{font-weight:400;color:#56605f}
+.apply select,.apply textarea{font:inherit;font-weight:400;font-size:16px;padding:10px 12px;border:1px solid #9aa5a3;border-radius:6px;background:#fff;color:#07090a;min-height:44px}
+.apply textarea{resize:vertical}
+.apply select:focus,.apply textarea:focus,.apply input:focus-visible{outline:2px solid #07090a;outline-offset:2px}
+.apply .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.apply .grp{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.apply .grp>span{width:100%;font-weight:600;font-size:15px}
+.apply label.chk{justify-self:start;display:inline-flex;align-items:center;gap:8px;font-weight:400;min-height:36px;padding:4px 12px 4px 10px;border:1px solid #b9c3c1;border-radius:6px;background:rgba(255,255,255,.5);cursor:pointer}
+.apply label.chk:has(input:checked){border-color:#07090a;background:#fff}
+.apply input[type=checkbox],.apply input[type=radio]{width:18px;height:18px;accent-color:#07090a;margin:0}
+.apply .err{color:#9b1c1c;font-weight:600;min-height:1.2em;margin:18px 0 8px}
+.apply .done{padding:18px;border:2px solid #07090a;border-radius:8px;background:#fff}
+@media(max-width:640px){.apply .row2{grid-template-columns:minmax(0,1fr)}}
+</style>
 
 <footer>
   <div class="wrap">
@@ -326,16 +381,20 @@ const drawAcct = () => {
     : `<button type="button" id="signIn">Sign in with Discord</button>`;
 };
 $("#acct").addEventListener("click", async ev => {
-  if (ev.target.id === "signOut") { SESSION = null; try { localStorage.removeItem("twrg_session"); } catch {} drawAcct(); drawSched(); drawOrders(); return; }
+  if (ev.target.id === "signOut") { SESSION = null; try { localStorage.removeItem("twrg_session"); } catch {} drawAcct(); drawSched(); drawOrders(); drawApply(); return; }
   if (ev.target.id !== "signIn") return;
-  ev.target.disabled = true;
+  startSignIn(ev.target);
+});
+async function startSignIn(btn, after) {
+  btn.disabled = true;
+  try { if (after) sessionStorage.setItem("twrg_after", after); } catch {}
   try {
     const cfg = await (await fetch(AUTH_URL + "/config")).json();
     const state = crypto.getRandomValues(new Uint32Array(2)).join("");
     try { sessionStorage.setItem("twrg_state", state); } catch {}
     location.href = `https://discord.com/oauth2/authorize?${new URLSearchParams({client_id: cfg.client_id, response_type: "code", scope: "identify", redirect_uri: cfg.redirect_uri, state, prompt: "none"})}`;
-  } catch { ev.target.disabled = false; toast("Sign-in is unavailable right now. Try again later."); }
-});
+  } catch { btn.disabled = false; toast("Sign-in is unavailable right now. Try again later."); }
+}
 const finishSignIn = async () => {
   const q = new URLSearchParams(location.search); const code = q.get("code");
   if (!code) return;
@@ -346,7 +405,9 @@ const finishSignIn = async () => {
     const r = await fetch(AUTH_URL + "/login", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({code})});
     const data = await r.json(); if (!r.ok) throw new Error(data.error);
     SESSION = data; try { localStorage.setItem("twrg_session", JSON.stringify(data)); } catch {}
-    drawAcct(); drawSched(); drawOrders();
+    drawAcct(); drawSched(); drawOrders(); drawApply();
+    let after = null; try { after = sessionStorage.getItem("twrg_after"); sessionStorage.removeItem("twrg_after"); } catch {}
+    if (after === "apply") $("#apply").scrollIntoView();
     toast(data.user.member ? `Signed in as ${data.user.name}` : `Signed in as ${data.user.name}. Join the Discord to sign up for events.`);
   } catch (e) { toast(e.message || "Sign-in failed. Try again."); }
 };
@@ -368,6 +429,42 @@ document.addEventListener("click", async ev => {
   } catch (e) { b.disabled = false; b.classList.remove("armed"); b.textContent = "Delete"; toast(e.message || "Could not delete. Try again."); }
 }, true);
 
+// ---------- application ----------
+let applied = false;
+const drawApply = () => {
+  const gate = $("#applyGate"), form = $("#appForm"), u = me();
+  form.hidden = true;
+  if (!AUTH_ON) { gate.innerHTML = `<p>Applications are submitted on the TWRG website.</p>`; return; }
+  if (applied) { gate.innerHTML = `<div class="done"><b>Application sent.</b><p>Staff will review it in Discord and you'll get the Tier 3 role when you're accepted.${u && !u.member ? " Make sure you've joined the Discord server." : ""}</p></div>`; return; }
+  if (!u) { gate.innerHTML = `<p>Sign in with Discord so staff know who you are. It takes a few seconds.</p><button type="button" class="btn" id="applySignIn">Sign in with Discord to apply</button>`; return; }
+  if (u.tier) { gate.innerHTML = `<p>You're already in the unit as <b>${esc(u.tier)}</b>.</p>`; return; }
+  gate.innerHTML = `<p>Applying as <b>${esc(u.name)}</b>.${u.member ? "" : " You're not in the Discord server yet: join it too, or staff can't give you your role."} Takes about 3 minutes.</p>`;
+  form.hidden = false;
+};
+$("#appForm").addEventListener("input", () => { $("#appErr").textContent = ""; });
+$("#applyGate").addEventListener("click", ev => { if (ev.target.id === "applySignIn") startSignIn(ev.target, "apply"); });
+$("#appForm").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const f = ev.target, err = $("#appErr"), fd = new FormData(f), all = k => fd.getAll(k);
+  const fail = (msg, el) => { err.textContent = msg; el?.focus(); };
+  if (!f.adult.checked) return fail("You must be 18 or older to join.", f.adult);
+  if (!f.tz.value) return fail("Choose your time zone.", f.tz);
+  if (!fd.get("mic")) return fail("Let us know if you have a microphone.", f.mic[0]);
+  if (!all("games").length) return fail("Pick at least one game you play.", f.games[0]);
+  if (f.why.value.trim().length < 20) return fail("Tell us a bit more about why you want to join (a sentence or two).", f.why);
+  if (!f.agree.checked) return fail("You need to agree to the code of conduct.", f.agree);
+  err.textContent = "";
+  const btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = "Sending…";
+  const body = {adult: true, agree: true, tz: f.tz.value, mic: fd.get("mic"), games: all("games"), hoursReforger: f.hoursReforger.value, hoursBellum: f.hoursBellum.value,
+                roles: all("roles"), units: f.units.value, days: all("days"), times: all("times"), why: f.why.value, source: f.source.value};
+  try {
+    const r = await fetch(AUTH_URL + "/apply", {method: "POST", headers: {"Content-Type": "application/json", Authorization: `Bearer ${SESSION.token}`}, body: JSON.stringify(body)});
+    const data = await r.json(); if (!r.ok) throw new Error(data.error);
+    applied = true; drawApply(); $("#apply").scrollIntoView();
+  } catch (e) { fail(e.message || "Could not send your application. Try again."); }
+  btn.disabled = false; btn.textContent = "Submit application";
+});
+
 let OPS = [], filter = "all", sel = null;
 const now = () => Date.now();
 const upcoming = () => OPS.filter(o => o.status === "active" && new Date(o.at) > now()).sort((a, b) => new Date(a.at) - new Date(b.at));
@@ -378,7 +475,7 @@ const matches = o => filter === "all" || o.type === filter;
 const drawSched = () => {
   const list = upcoming().filter(matches);
   $("#sl").innerHTML = list.length ? list.map(o => { const d = new Date(o.at); const n = (o.rsvp?.yes || []).length;
-    return `<li><div class="when"><b>${esc(fmtT.format(d))}</b><span>${esc(fmtD.format(d))}</span></div><div class="what"><h3>${esc(o.name)}</h3><p><span class="kind ${o.type === "Operation" ? "op" : ""}">${esc(o.type)}</span>${esc(o.game)} · ${esc(o.author)} · ${n} attending${youTag(o)}</p>${o.type === "Training" && o.description ? `<p>${esc(o.description.slice(0, 160))}${o.description.length > 160 ? "…" : ""}</p>` : ""}${o.type === "Operation" ? `<a class="btn" href="#briefings" data-no="${esc(o.no)}">Read OPORD</a>` : ""}${delBtn(o)}</div></li>`; }).join("")
+    return `<li><div class="when"><b>${esc(fmtT.format(d))}</b><span>${esc(fmtD.format(d))}</span></div><div class="what"><h3>${esc(o.name)}</h3><p><span class="kind ${o.type === "Operation" ? "op" : ""}">${esc(o.type)}</span>${esc(o.game)} · ${esc(o.author)} · ${n} attending${youTag(o)}</p>${o.type === "Training" && o.description ? `<p>${esc(o.description.slice(0, 160))}${o.description.length > 160 ? "…" : ""}</p>` : ""}<div class="acts">${o.type === "Operation" ? `<a class="btn" href="#briefings" data-no="${esc(o.no)}">Read OPORD</a>` : ""}${delBtn(o)}</div></div></li>`; }).join("")
     : `<li class="none"><b>Nothing scheduled${filter === "all" ? "" : " in this category"} yet</b>Members post events in Discord with <code>/create</code>, and they appear here.</li>`;
   drawCal();
 };
@@ -472,7 +569,7 @@ const loadOps = async () => {
   drawSched(); drawNext(); drawOrders();
 };
 let firstLoad = false;
-drawAcct();
+drawAcct(); drawApply();
 loadOps().then(finishSignIn);
 const refresh = setInterval(loadOps, 60000);
 

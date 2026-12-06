@@ -55,5 +55,108 @@
     "message_id": 1579032486586093608,
     "channel_id": 1579025769836060722,
     "thread_url": "https://discord.com/channels/1578980724092969033/1579032486586093608"
+  },
+  {
+    "type": "Operation",
+    "game": "Arma Reforger",
+    "at": "2026-12-07T19:30:00+00:00",
+    "name": ";llll",
+    "taskorg": "lll",
+    "situation": "lll",
+    "mission": "llll",
+    "execution": "l",
+    "sustainment": "l",
+    "command": "l",
+    "no": 3,
+    "author": "IntxrnalTG",
+    "author_id": "814309881150308382",
+    "status": "active",
+    "reminded": false,
+    "created": "2026-12-06T07:19:09.166234+00:00",
+    "rsvp": {
+      "yes": [
+        "814309881150308382"
+      ],
+      "maybe": [],
+      "no": []
+    },
+    "image": "operation_05_convoy.jpg",
+    "message_id": 1579034449750917230,
+    "channel_id": 1579025769836060722,
+    "thread_url": "https://discord.com/channels/1578980724092969033/1579034449750917230"
+  },
+  {
+    "type": "Operation",
+    "game": "Arma Reforger",
+    "at": "2026-12-06T22:30:00+00:00",
+    "name": "ff",
+    "taskorg": "f",
+    "situation": "f",
+    "mission": "f",
+    "execution": "f",
+    "sustainment": "f",
+    "command": "f",
+    "no": 4,
+    "author": "IntxrnalTG",
+    "author_id": "814309881150308382",
+    "status": "active",
+    "reminded": false,
+    "created": "2026-12-06T07:24:49.643630+00:00",
+    "rsvp": {
+      "yes": [
+        "814309881150308382"
+      ],
+      "maybe": [],
+      "no": []
+    },
+    "image": "operation_06_forest.jpg",
+    "message_id": 1579035879903862854,
+    "channel_id": 1579025769836060722,
+    "thread_url": "https://discord.com/channels/1578980724092969033/1579035879903862854",
+    "deck_url": "https://discord.com/channels/1578980724092969033/1579035879903862854/1579035894680133632"
+  },
+  {
+    "type": "Training",
+    "game": "Arma Reforger",
+    "at": "2026-12-07T09:45:00+00:00",
+    "name": "p",
+    "description": "p",
+    "no": 5,
+    "author": "IntxrnalTG",
+    "author_id": "814309881150308382",
+    "status": "active",
+    "reminded": false,
+    "created": "2026-12-06T07:55:51.083170+00:00",
+    "rsvp": {
+      "yes": [
+        "814309881150308382"
+      ],
+      "maybe": [],
+      "no": []
+    },
+    "image": "training_05_ridges.jpg",
+    "message_id": 1579043689710358629,
+    "channel_id": 1579025769836060722
+  },
+  {
+    "type": "Training",
+    "game": "Arma Reforger",
+    "at": "2026-12-07T07:30:00+00:00",
+    "name": "o",
+    "description": "o",
+    "no": 6,
+    "author": "IntxrnalTG",
+    "author_id": "814309881150308382",
+    "status": "active",
+    "reminded": false,
+    "created": "2026-12-06T08:04:07.951666+00:00",
+    "rsvp": {
+      "yes": [],
+      "maybe": [],
+      "no": []
+    },
+    "image": "training_07_convoy.jpg",
+    "message_id": 1579045771775582340,
+    "channel_id": 1579025769836060722
   }
 ]

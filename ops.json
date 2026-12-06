@@ -2,35 +2,6 @@
   {
     "type": "Operation",
     "game": "Arma Reforger",
-    "at": "2026-12-07T19:30:00+00:00",
-    "name": ";llll",
-    "taskorg": "lll",
-    "situation": "lll",
-    "mission": "llll",
-    "execution": "l",
-    "sustainment": "l",
-    "command": "l",
-    "no": 3,
-    "author": "IntxrnalTG",
-    "author_id": "814309881150308382",
-    "status": "active",
-    "reminded": false,
-    "created": "2026-12-06T07:19:09.166234+00:00",
-    "rsvp": {
-      "yes": [
-        "814309881150308382"
-      ],
-      "maybe": [],
-      "no": []
-    },
-    "image": "operation_05_convoy.jpg",
-    "message_id": 1579034449750917230,
-    "channel_id": 1579025769836060722,
-    "thread_url": "https://discord.com/channels/1578980724092969033/1579034449750917230"
-  },
-  {
-    "type": "Operation",
-    "game": "Arma Reforger",
     "at": "2026-12-06T22:30:00+00:00",
     "name": "ff",
     "taskorg": "f",

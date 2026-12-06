@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "type": "Operation",
+    "game": "Arma Reforger",
+    "at": "2026-12-07T04:00:00+00:00",
+    "name": "t",
+    "taskorg": "t",
+    "situation": "t",
+    "mission": "t",
+    "execution": "t",
+    "sustainment": "t",
+    "command": "t",
+    "no": 1,
+    "author": "IntxrnalTG",
+    "author_id": "814309881150308382",
+    "status": "active",
+    "reminded": false,
+    "created": "2026-12-06T08:55:27.027402+00:00",
+    "rsvp": {
+      "yes": [],
+      "maybe": [],
+      "no": []
+    },
+    "image": "operation_03_airborne.jpg",
+    "message_id": 1579058690231771199,
+    "channel_id": 1579025769836060722,
+    "thread_url": "https://discord.com/channels/1578980724092969033/1579058690231771199",
+    "deck_url": "https://discord.com/channels/1578980724092969033/1579058690231771199/1579058701866893395"
+  }
+]

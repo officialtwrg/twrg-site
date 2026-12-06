@@ -2,29 +2,6 @@
   {
     "type": "Training",
     "game": "Arma Reforger",
-    "at": "2026-12-07T09:45:00+00:00",
-    "name": "p",
-    "description": "p",
-    "no": 5,
-    "author": "IntxrnalTG",
-    "author_id": "814309881150308382",
-    "status": "active",
-    "reminded": false,
-    "created": "2026-12-06T07:55:51.083170+00:00",
-    "rsvp": {
-      "yes": [
-        "814309881150308382"
-      ],
-      "maybe": [],
-      "no": []
-    },
-    "image": "training_05_ridges.jpg",
-    "message_id": 1579043689710358629,
-    "channel_id": 1579025769836060722
-  },
-  {
-    "type": "Training",
-    "game": "Arma Reforger",
     "at": "2026-12-07T07:30:00+00:00",
     "name": "o",
     "description": "o",

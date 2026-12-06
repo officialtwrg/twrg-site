@@ -1,35 +1,5 @@
 [
   {
-    "type": "Operation",
-    "game": "Arma Reforger",
-    "at": "2026-12-06T22:30:00+00:00",
-    "name": "ff",
-    "taskorg": "f",
-    "situation": "f",
-    "mission": "f",
-    "execution": "f",
-    "sustainment": "f",
-    "command": "f",
-    "no": 4,
-    "author": "IntxrnalTG",
-    "author_id": "814309881150308382",
-    "status": "active",
-    "reminded": false,
-    "created": "2026-12-06T07:24:49.643630+00:00",
-    "rsvp": {
-      "yes": [
-        "814309881150308382"
-      ],
-      "maybe": [],
-      "no": []
-    },
-    "image": "operation_06_forest.jpg",
-    "message_id": 1579035879903862854,
-    "channel_id": 1579025769836060722,
-    "thread_url": "https://discord.com/channels/1578980724092969033/1579035879903862854",
-    "deck_url": "https://discord.com/channels/1578980724092969033/1579035879903862854/1579035894680133632"
-  },
-  {
     "type": "Training",
     "game": "Arma Reforger",
     "at": "2026-12-07T09:45:00+00:00",

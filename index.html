@@ -47,7 +47,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;pa
 <nav aria-label="Main">
   <a class="brand" href="#top"><img src="logo.png" alt="">TWRG Network</a>
   <div class="links">
-    <a href="#schedule">Schedule</a><a href="#tactics">Tactics</a><a href="#briefings">Briefings</a><a href="#media">Media</a><a href="#unit">Tiers</a>
+    <a href="#schedule">Schedule</a><a href="#briefings">Briefings</a><a href="#tactics">Tactics</a><a href="#media">Media</a><a href="#unit">Tiers</a>
     <span id="acct" class="keep" hidden></span>
     <a class="keep btn solid" href="#join" style="color:#07090a;padding:10px 16px">Join</a>
   </div>
@@ -166,24 +166,6 @@ code{background:var(--panel);border:1px solid var(--line);border-radius:4px;padd
 </section>
 
 <style>
-#tactics{background:var(--panel);border-block:1px solid var(--line)}
-.soon{margin-top:24px;border:1px dashed var(--steel);border-radius:14px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
-.soon svg{width:72px;height:72px}
-.soon h3{font-size:24px;font-stretch:112%}
-.soon p{margin:6px 0 0;color:var(--mute)}
-@media(max-width:560px){.soon{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="tactics">
-  <div class="wrap">
-    <h2>Tactics library</h2>
-    <div class="soon">
-      <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="10" y="8" width="46" height="58" rx="4" fill="none" stroke="#97a3a6" stroke-width="3"/><path d="M20 24h26M20 34h26M20 44h16" stroke="#5e6a6d" stroke-width="3" stroke-linecap="round"/><circle cx="54" cy="54" r="12" fill="#07090a" stroke="#e9f2f0" stroke-width="3"/><path d="M54 48v7l4 3" stroke="#e9f2f0" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
-      <div><h3>The library is being written</h3><p>TWRG's drills and doctrine will be published here as the unit tests and approves them.</p></div>
-    </div>
-  </div>
-</section>
-
-<style>
 .bwrap{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
 .orders{display:grid;gap:8px}
 .orders button{text-align:left;min-height:56px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:15px Inter,sans-serif;cursor:pointer}
@@ -208,6 +190,24 @@ code{background:var(--panel);border:1px solid var(--line);border-radius:4px;padd
     <div class="bwrap">
       <div class="orders" id="orders" role="group" aria-label="Posted orders"><p>Loading orders…</p></div>
       <article class="paper" id="paper" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<style>
+#tactics{background:var(--panel);border-block:1px solid var(--line)}
+.soon{margin-top:24px;border:1px dashed var(--steel);border-radius:14px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.soon svg{width:72px;height:72px}
+.soon h3{font-size:24px;font-stretch:112%}
+.soon p{margin:6px 0 0;color:var(--mute)}
+@media(max-width:560px){.soon{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="tactics">
+  <div class="wrap">
+    <h2>Tactics library</h2>
+    <div class="soon">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="10" y="8" width="46" height="58" rx="4" fill="none" stroke="#97a3a6" stroke-width="3"/><path d="M20 24h26M20 34h26M20 44h16" stroke="#5e6a6d" stroke-width="3" stroke-linecap="round"/><circle cx="54" cy="54" r="12" fill="#07090a" stroke="#e9f2f0" stroke-width="3"/><path d="M54 48v7l4 3" stroke="#e9f2f0" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <div><h3>The library is being written</h3><p>TWRG's drills and doctrine will be published here as the unit tests and approves them.</p></div>
     </div>
   </div>
 </section>

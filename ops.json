@@ -88,7 +88,12 @@
     "execution": "ddddddd",
     "sustainment": "ddddd",
     "command": "ddddddd",
-    "orbat": {},
+    "orbat": {
+      "rf1-sl": {
+        "uid": "814309881150308382",
+        "locked": false
+      }
+    },
     "no": 3,
     "author": "IntxrnalTG",
     "author_id": "814309881150308382",
@@ -96,7 +101,9 @@
     "reminded": false,
     "created": "2026-12-08T06:38:36.760958+00:00",
     "rsvp": {
-      "yes": [],
+      "yes": [
+        "814309881150308382"
+      ],
       "maybe": [],
       "no": []
     },

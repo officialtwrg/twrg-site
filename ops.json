@@ -179,39 +179,5 @@
     "orbat_message_id": 1579749648782852169,
     "orbat_channel_id": 1579706058128101407,
     "orbat_url": "https://discord.com/channels/1578980724092969033/1579706058128101407/1579749648782852169"
-  },
-  {
-    "type": "Operation",
-    "game": "Bellum",
-    "at": "2026-12-09T06:30:00+00:00",
-    "name": "ffffffff",
-    "taskorg": "fffffffffffff",
-    "situation": "ffffffffffffff",
-    "mission": "fffffffffffff",
-    "execution": "ffffffffff",
-    "sustainment": "fffffffffffff",
-    "command": "fffffffffffffffffffffffffff",
-    "orbat": {},
-    "no": 6,
-    "author": "IntxrnalTG",
-    "author_id": "814309881150308382",
-    "status": "active",
-    "reminded": false,
-    "created": "2026-12-08T06:43:53.207803+00:00",
-    "rsvp": {
-      "yes": [
-        "814309881150308382"
-      ],
-      "maybe": [],
-      "no": []
-    },
-    "image": "operation_01_patrol.jpg",
-    "message_id": 1579750349701513216,
-    "channel_id": 1579025769836060722,
-    "thread_url": "https://discord.com/channels/1578980724092969033/1579750349701513216",
-    "deck_url": "https://discord.com/channels/1578980724092969033/1579750349701513216/1579750354332033114",
-    "orbat_message_id": 1579750355992973485,
-    "orbat_channel_id": 1579706058128101407,
-    "orbat_url": "https://discord.com/channels/1578980724092969033/1579706058128101407/1579750355992973485"
   }
 ]

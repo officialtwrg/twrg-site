@@ -2,45 +2,6 @@
   {
     "type": "Operation",
     "game": "Arma Reforger",
-    "at": "2026-12-09T07:30:00+00:00",
-    "name": "gtggggggggg",
-    "taskorg": "gggggggggggggggg",
-    "situation": "ggggggggggggggggggggg",
-    "mission": "gggggggggggggggggggggggggggggg",
-    "execution": "ggggggggggggggggggggggggggg",
-    "sustainment": "gggggggggggggggggggggggggggggg",
-    "command": "gggggggggggggggggggggggggggg",
-    "orbat": {
-      "s2-sl": {
-        "uid": "814309881150308382",
-        "locked": true
-      }
-    },
-    "no": 1,
-    "author": "IntxrnalTG",
-    "author_id": "814309881150308382",
-    "status": "active",
-    "reminded": false,
-    "created": "2026-12-08T04:04:30.771841+00:00",
-    "rsvp": {
-      "yes": [
-        "814309881150308382"
-      ],
-      "maybe": [],
-      "no": []
-    },
-    "image": "operation_09_nvg_ridge.jpg",
-    "message_id": 1579710251597434980,
-    "channel_id": 1579025769836060722,
-    "thread_url": "https://discord.com/channels/1578980724092969033/1579710251597434980",
-    "deck_url": "https://discord.com/channels/1578980724092969033/1579710251597434980/1579710256878063616",
-    "orbat_message_id": 1579710257712861259,
-    "orbat_channel_id": 1579706058128101407,
-    "orbat_url": "https://discord.com/channels/1578980724092969033/1579706058128101407/1579710257712861259"
-  },
-  {
-    "type": "Operation",
-    "game": "Arma Reforger",
     "at": "2026-12-09T07:15:00+00:00",
     "name": "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
     "taskorg": "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",

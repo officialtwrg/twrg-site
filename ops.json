@@ -147,5 +147,37 @@
     "orbat_message_id": 1579749501051346966,
     "orbat_channel_id": 1579706058128101407,
     "orbat_url": "https://discord.com/channels/1578980724092969033/1579706058128101407/1579749501051346966"
+  },
+  {
+    "type": "Operation",
+    "game": "Bellum",
+    "at": "2026-12-09T06:00:00+00:00",
+    "name": "llllllll",
+    "taskorg": "lllllllllll",
+    "situation": "llllllllll",
+    "mission": "llllllllll",
+    "execution": "lllll",
+    "sustainment": "lllllllll",
+    "command": "lllllllll",
+    "orbat": {},
+    "no": 5,
+    "author": "IntxrnalTG",
+    "author_id": "814309881150308382",
+    "status": "active",
+    "reminded": false,
+    "created": "2026-12-08T06:41:04.747254+00:00",
+    "rsvp": {
+      "yes": [],
+      "maybe": [],
+      "no": []
+    },
+    "image": "operation_10_valley_helos.jpg",
+    "message_id": 1579749643099570270,
+    "channel_id": 1579025769836060722,
+    "thread_url": "https://discord.com/channels/1578980724092969033/1579749643099570270",
+    "deck_url": "https://discord.com/channels/1578980724092969033/1579749643099570270/1579749647826550854",
+    "orbat_message_id": 1579749648782852169,
+    "orbat_channel_id": 1579706058128101407,
+    "orbat_url": "https://discord.com/channels/1578980724092969033/1579706058128101407/1579749648782852169"
   }
 ]

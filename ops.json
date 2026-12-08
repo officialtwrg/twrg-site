@@ -40,45 +40,6 @@
   },
   {
     "type": "Operation",
-    "game": "Arma Reforger",
-    "at": "2026-12-09T08:30:00+00:00",
-    "name": "df",
-    "taskorg": "ddddddd",
-    "situation": "ddddddd",
-    "mission": "ddddddddddd",
-    "execution": "ddddddd",
-    "sustainment": "ddddd",
-    "command": "ddddddd",
-    "orbat": {
-      "rf1-sl": {
-        "uid": "814309881150308382",
-        "locked": false
-      }
-    },
-    "no": 3,
-    "author": "IntxrnalTG",
-    "author_id": "814309881150308382",
-    "status": "active",
-    "reminded": false,
-    "created": "2026-12-08T06:38:36.760958+00:00",
-    "rsvp": {
-      "yes": [
-        "814309881150308382"
-      ],
-      "maybe": [],
-      "no": []
-    },
-    "image": "operation_02_helo_insert.jpg",
-    "message_id": 1579749022745362443,
-    "channel_id": 1579025769836060722,
-    "thread_url": "https://discord.com/channels/1578980724092969033/1579749022745362443",
-    "deck_url": "https://discord.com/channels/1578980724092969033/1579749022745362443/1579749027073757215",
-    "orbat_message_id": 1579749028063748179,
-    "orbat_channel_id": 1579706058128101407,
-    "orbat_url": "https://discord.com/channels/1578980724092969033/1579706058128101407/1579749028063748179"
-  },
-  {
-    "type": "Operation",
     "game": "Bellum",
     "at": "2026-12-09T06:00:00+00:00",
     "name": "llllllll",

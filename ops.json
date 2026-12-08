@@ -1,1 +1,34 @@
-[]
+[
+  {
+    "type": "Operation",
+    "game": "Bellum",
+    "at": "2026-12-08T08:30:00+00:00",
+    "name": "ttg",
+    "taskorg": "tttttt",
+    "situation": "tttttttttt",
+    "mission": "ttttttttttttt",
+    "execution": "tttttt",
+    "sustainment": "tttttttttt",
+    "command": "tttttttttt",
+    "orbat": {},
+    "no": 1,
+    "author": "IntxrnalTG",
+    "author_id": "814309881150308382",
+    "status": "active",
+    "reminded": false,
+    "created": "2026-12-08T07:14:08.608991+00:00",
+    "rsvp": {
+      "yes": [],
+      "maybe": [],
+      "no": []
+    },
+    "image": "operation_06_nvg_raid.jpg",
+    "message_id": 1579757963793404028,
+    "channel_id": 1579025769836060722,
+    "thread_url": "https://discord.com/channels/1578980724092969033/1579757963793404028",
+    "deck_url": "https://discord.com/channels/1578980724092969033/1579757963793404028/1579757968537292890",
+    "orbat_message_id": 1579757970034532386,
+    "orbat_channel_id": 1579706058128101407,
+    "orbat_url": "https://discord.com/channels/1578980724092969033/1579706058128101407/1579757970034532386"
+  }
+]
